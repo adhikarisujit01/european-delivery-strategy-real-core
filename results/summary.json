@@ -1,0 +1,291 @@
+{
+  "observed_trd": {
+    "orders": 1068495,
+    "users": 200000,
+    "active_vendors": 3252,
+    "catalog_vendors": 29072,
+    "districts": 11,
+    "date_min": "2021-03-01 00:00:00",
+    "date_max": "2021-03-21 00:00:00",
+    "repeat_user_rate": 1.0,
+    "orders_per_user": 5.342475
+  },
+  "sampling_caveat": "TRD train sample contains minimum 2 orders per user (repeat-user sample); repeat rate is 100% by construction and must not be quoted as population retention. Cohort/KM results are conditional on this sampled repeat population.",
+  "bootstrap_spend_proxy_per_user_ci95_cny": [
+    218.4907244375,
+    220.41985749999998
+  ],
+  "spend_proxy_per_user_mean_cny": 219.434855,
+  "gap_to_second_order_hours_conditional": {
+    "label": "OBSERVED conditional on repeat-user sample; fully observed, no censoring",
+    "median": 47.757222222222225,
+    "p25": 20.821041666666666,
+    "p75": 123.93541666666667,
+    "share_same_day": 0.33578,
+    "share_within_7d": 0.82954
+  },
+  "km_time_to_third_order": [
+    {
+      "day": 0,
+      "survival_no_third_order": 0.93441,
+      "at_risk": 200000
+    },
+    {
+      "day": 1,
+      "survival_no_third_order": 0.836263518964868,
+      "at_risk": 185870
+    },
+    {
+      "day": 2,
+      "survival_no_third_order": 0.7474031489343161,
+      "at_risk": 164504
+    },
+    {
+      "day": 3,
+      "survival_no_third_order": 0.6786716295901685,
+      "at_risk": 145182
+    },
+    {
+      "day": 4,
+      "survival_no_third_order": 0.6233241789482409,
+      "at_risk": 130051
+    },
+    {
+      "day": 5,
+      "survival_no_third_order": 0.573736641947595,
+      "at_risk": 117770
+    },
+    {
+      "day": 6,
+      "survival_no_third_order": 0.5195003940381525,
+      "at_risk": 106631
+    },
+    {
+      "day": 7,
+      "survival_no_third_order": 0.4667652418310028,
+      "at_risk": 94423
+    },
+    {
+      "day": 8,
+      "survival_no_third_order": 0.4276562151859788,
+      "at_risk": 82411
+    },
+    {
+      "day": 9,
+      "survival_no_third_order": 0.3958528630885339,
+      "at_risk": 72667
+    },
+    {
+      "day": 10,
+      "survival_no_third_order": 0.3681358346866004,
+      "at_risk": 64283
+    },
+    {
+      "day": 11,
+      "survival_no_third_order": 0.3432194648167806,
+      "at_risk": 57356
+    },
+    {
+      "day": 12,
+      "survival_no_third_order": 0.31945039312071777,
+      "at_risk": 50929
+    },
+    {
+      "day": 13,
+      "survival_no_third_order": 0.2913937882490644,
+      "at_risk": 44815
+    },
+    {
+      "day": 14,
+      "survival_no_third_order": 0.2653748420097039,
+      "at_risk": 37988
+    },
+    {
+      "day": 15,
+      "survival_no_third_order": 0.24637538260536318,
+      "at_risk": 30938
+    },
+    {
+      "day": 16,
+      "survival_no_third_order": 0.22991151616877534,
+      "at_risk": 24527
+    },
+    {
+      "day": 17,
+      "survival_no_third_order": 0.21610428413199534,
+      "at_risk": 19066
+    },
+    {
+      "day": 18,
+      "survival_no_third_order": 0.20464673103716968,
+      "at_risk": 14278
+    },
+    {
+      "day": 19,
+      "survival_no_third_order": 0.1967732673263018,
+      "at_risk": 9695
+    },
+    {
+      "day": 20,
+      "survival_no_third_order": 0.19138845253340628,
+      "at_risk": 5189
+    }
+  ],
+  "censoring_note": "Time-to-second-order is fully observed in this repeat-user sample and reported as an empirical gap distribution. Time-to-third-order is right-censored at the 3-week window end; KM handles that censoring. Left truncation: first observed != first ever.",
+  "regression_log_vendor_orders": {
+    "n": 2484,
+    "r2": 0.07240630745417564,
+    "vif": {
+      "poi_score": 12.814717897567473,
+      "delivery_score": 1.073800789319492,
+      "food_score": 12.70609268134546,
+      "avg_price_proxy_cny": 1.0209035184295483
+    },
+    "coefficients": {
+      "intercept": {
+        "coef": 2.6625047038848186,
+        "se": 0.7326296013479877,
+        "se_hc3": 1.8845189658519919,
+        "ci95_hc3": [
+          -1.0311524691850855,
+          6.356161876954722
+        ]
+      },
+      "poi_score": {
+        "coef": 0.43627100281273523,
+        "se": 0.30493642388257075,
+        "se_hc3": 0.3554455292118426,
+        "ci95_hc3": [
+          -0.26040223444247623,
+          1.1329442400679466
+        ]
+      },
+      "delivery_score": {
+        "coef": -0.2397633992464253,
+        "se": 0.14313582176188627,
+        "se_hc3": 0.44754275097426455,
+        "ci95_hc3": [
+          -1.1169471911559838,
+          0.6374203926631332
+        ]
+      },
+      "food_score": {
+        "coef": 0.5393362808705249,
+        "se": 0.3151785698212447,
+        "se_hc3": 0.35190301053463063,
+        "ci95_hc3": [
+          -0.1503936197773511,
+          1.2290661815184007
+        ]
+      },
+      "avg_price_proxy_cny": {
+        "coef": -0.013738076959407097,
+        "se": 0.0015093104694142638,
+        "se_hc3": 0.001571240395483443,
+        "ci95_hc3": [
+          -0.016817708134554646,
+          -0.010658445784259549
+        ]
+      }
+    }
+  },
+  "regression_sentinel_audit": {
+    "vendors_ge20_orders": 2605,
+    "zero_score_vendors_dropped": 121,
+    "corr_poi_food": 0.9594116898558389,
+    "note": "Zero poi_score is a missing sentinel. poi/food near-duplicate (VIF reported); interpret score coefficients jointly, not individually."
+  },
+  "regression_note": "Association only, HC3 robust SEs. Scores may reflect demand (reverse causality); no causal claim.",
+  "observed_olist": {
+    "orders": 99441,
+    "delivered": 96478,
+    "items": 112650,
+    "sellers": 3095,
+    "gmv_brl": 13591643.7,
+    "freight_brl": 2251909.54,
+    "freight_to_gmv": 0.16568338529945426,
+    "repeat_customer_rate": 0.031187562437562436
+  },
+  "modeled_eu_contribution_per_order_eur": {
+    "label": "MODELED - assumptions, not observed in any source dataset",
+    "mean": 1.8644303793981716,
+    "median": 1.8488600091695413,
+    "p5": -0.7883519609699354,
+    "p95": 4.588132712546882,
+    "prob_positive": 0.87135,
+    "expected_shortfall_5pct": -1.4298470954100353,
+    "assumptions": {
+      "aov_triangular_eur": [
+        18,
+        25,
+        34
+      ],
+      "take_rate": [
+        0.18,
+        0.25,
+        0.32
+      ],
+      "delivery_fee_eur": [
+        0,
+        1.49,
+        2.99
+      ],
+      "service_fee_eur": [
+        0.49,
+        0.99,
+        1.99
+      ],
+      "courier_cost_eur": [
+        3.5,
+        5.0,
+        7.5
+      ],
+      "promo_per_order_eur": [
+        0,
+        0.8,
+        2.5
+      ],
+      "payment_support_eur": [
+        0.4,
+        0.7,
+        1.2
+      ],
+      "draws": 20000
+    }
+  },
+  "modeled_breakeven": {
+    "courier_cost_eur_at_median_assumptions": 7.23,
+    "take_rate_at_median_assumptions": 0.16079999999999997,
+    "label": "MODELED"
+  },
+  "modeled_ltv_cac": {
+    "label": "MODELED",
+    "ltv_median_eur": 28.17540032454496,
+    "cac_median_eur": 21.353273487035374,
+    "prob_ltv_gt_cac": 0.59405,
+    "ltv_cac_median_ratio": 1.3000863955417272
+  },
+  "did_pilot_power": {
+    "effect_0.2sd": {
+      "clusters_per_arm": 9,
+      "design_effect": 10.98,
+      "note": "geohash/district clusters, ICC=0.02 assumed, 500 orders/cluster"
+    },
+    "effect_0.35sd": {
+      "clusters_per_arm": 3,
+      "design_effect": 10.98,
+      "note": "geohash/district clusters, ICC=0.02 assumed, 500 orders/cluster"
+    },
+    "effect_0.5sd": {
+      "clusters_per_arm": 2,
+      "design_effect": 10.98,
+      "note": "geohash/district clusters, ICC=0.02 assumed, 500 orders/cluster"
+    }
+  },
+  "empirical_aoi_icc": {
+    "aoi_clusters": 3550,
+    "mean_orders_per_aoi_day": 18.793363921217548,
+    "icc_daily_counts": 0.9025681307360932,
+    "label": "DERIVED size-heterogeneity ICC of aoi daily counts (0.90 reflects hugely unequal aoi sizes, NOT the outcome ICC for DiD power). Pilot outcome ICC must be estimated on European contribution/repeat data; power grid in robustness.py spans ICC 0.01-0.05."
+  }
+}

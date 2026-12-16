@@ -1,0 +1,274 @@
+{
+  "price_proxy_sensitivity": {
+    "label": "DERIVED - order counts observed, spend level depends on midpoint choice",
+    "vectors": {
+      "base_midpoints": {
+        "mean_order_value_proxy_cny": 41.07,
+        "vs_base_pct": 0.0
+      },
+      "conservative_low": {
+        "mean_order_value_proxy_cny": 36.0,
+        "vs_base_pct": -12.3
+      },
+      "high_tail": {
+        "mean_order_value_proxy_cny": 48.7,
+        "vs_base_pct": 18.6
+      },
+      "band_edges_low": {
+        "mean_order_value_proxy_cny": 31.77,
+        "vs_base_pct": -22.6
+      }
+    },
+    "conclusion": "Spend-proxy level moves roughly -23% to +19% across plausible midpoint vectors; order counts, cohorts, HHI and rankings do not use midpoints except the price component of the district score, whose rank stability is bootstrapped below."
+  },
+  "repeat_sample_reweighting": {
+    "label": "MODELED correction scenarios - single-order share is assumed, not observed",
+    "observed_orders_per_user_conditional": 5.34,
+    "scenarios": {
+      "single_order_share_30pct": {
+        "population_orders_per_user_3wk": 4.04,
+        "population_repeat_rate": 0.7
+      },
+      "single_order_share_50pct": {
+        "population_orders_per_user_3wk": 3.17,
+        "population_repeat_rate": 0.5
+      },
+      "single_order_share_70pct": {
+        "population_orders_per_user_3wk": 2.3,
+        "population_repeat_rate": 0.3
+      }
+    },
+    "conclusion": "Conditional repeat intensity overstates population repeat by construction. LTV modeling therefore uses expected-orders assumptions well below naive annualization of the conditional rate, and pilot guardrails measure true repeat."
+  },
+  "window_truncation_sensitivity": {
+    "label": "DERIVED from observed orders - left truncation remains (first observed != first ever)",
+    "windows": {
+      "window_7d": {
+        "users": 138596,
+        "km_median_days_to_second_order": 3,
+        "survival_no_second_at_window_end": 0.34
+      },
+      "window_14d": {
+        "users": 180734,
+        "km_median_days_to_second_order": 3,
+        "survival_no_second_at_window_end": 0.126
+      },
+      "window_21d": {
+        "users": 200000,
+        "km_median_days_to_second_order": 3,
+        "survival_no_second_at_window_end": 0.022
+      }
+    },
+    "conclusion": "Median time-to-second-order is stable across truncation windows; tail repeat beyond 3 weeks is unobserved and not extrapolated in headline claims."
+  },
+  "district_ranking_uncertainty": {
+    "label": "DERIVED - user-cluster bootstrap, B=200, resampling users with all their orders",
+    "districts": {
+      "0": {
+        "base_score": 0.909,
+        "base_rank": 1,
+        "bootstrap_rank_p10": 1.0,
+        "bootstrap_rank_p90": 1.0,
+        "prob_rank_1": 1.0,
+        "prob_top_3": 1.0
+      },
+      "1": {
+        "base_score": 0.345,
+        "base_rank": 9,
+        "bootstrap_rank_p10": 9.0,
+        "bootstrap_rank_p90": 9.0,
+        "prob_rank_1": 0.0,
+        "prob_top_3": 0.0
+      },
+      "2": {
+        "base_score": 0.382,
+        "base_rank": 8,
+        "bootstrap_rank_p10": 8.0,
+        "bootstrap_rank_p90": 8.0,
+        "prob_rank_1": 0.0,
+        "prob_top_3": 0.0
+      },
+      "3": {
+        "base_score": 0.673,
+        "base_rank": 5,
+        "bootstrap_rank_p10": 4.0,
+        "bootstrap_rank_p90": 5.0,
+        "prob_rank_1": 0.0,
+        "prob_top_3": 0.0
+      },
+      "4": {
+        "base_score": 0.291,
+        "base_rank": 10,
+        "bootstrap_rank_p10": 10.0,
+        "bootstrap_rank_p90": 10.0,
+        "prob_rank_1": 0.0,
+        "prob_top_3": 0.0
+      },
+      "5": {
+        "base_score": 0.491,
+        "base_rank": 6,
+        "bootstrap_rank_p10": 6.0,
+        "bootstrap_rank_p90": 7.0,
+        "prob_rank_1": 0.0,
+        "prob_top_3": 0.0
+      },
+      "6": {
+        "base_score": 0.8,
+        "base_rank": 2,
+        "bootstrap_rank_p10": 2.0,
+        "bootstrap_rank_p90": 2.0,
+        "prob_rank_1": 0.0,
+        "prob_top_3": 1.0
+      },
+      "7": {
+        "base_score": 0.218,
+        "base_rank": 11,
+        "bootstrap_rank_p10": 11.0,
+        "bootstrap_rank_p90": 11.0,
+        "prob_rank_1": 0.0,
+        "prob_top_3": 0.0
+      },
+      "8": {
+        "base_score": 0.473,
+        "base_rank": 7,
+        "bootstrap_rank_p10": 6.0,
+        "bootstrap_rank_p90": 7.0,
+        "prob_rank_1": 0.0,
+        "prob_top_3": 0.0
+      },
+      "9": {
+        "base_score": 0.727,
+        "base_rank": 3,
+        "bootstrap_rank_p10": 3.0,
+        "bootstrap_rank_p90": 3.0,
+        "prob_rank_1": 0.0,
+        "prob_top_3": 0.97
+      },
+      "10": {
+        "base_score": 0.691,
+        "base_rank": 4,
+        "bootstrap_rank_p10": 4.0,
+        "bootstrap_rank_p90": 5.0,
+        "prob_rank_1": 0.0,
+        "prob_top_3": 0.025
+      }
+    },
+    "conclusion": "Top district identity and top-3 membership are reported with bootstrap rank intervals; budget concentration follows rank stability, not point scores alone."
+  },
+  "modeled_eu_correlated_mc": {
+    "label": "MODELED - triangular assumptions and copula correlations assumed, not observed",
+    "draws": 40000,
+    "correlated": {
+      "median": 1.84,
+      "p5": -0.29,
+      "p95": 3.98,
+      "prob_positive": 0.923,
+      "expected_shortfall_5pct": -0.79
+    },
+    "independent_reference": {
+      "median": 1.84,
+      "p5": -0.82,
+      "p95": 4.61,
+      "prob_positive": 0.872,
+      "expected_shortfall_5pct": -1.45
+    },
+    "assumed_correlations": {
+      "aov_courier": 0.35,
+      "aov_take_rate": -0.25,
+      "take_rate_promo": 0.3,
+      "courier_promo": -0.15,
+      "delivery_fee_promo": -0.2
+    },
+    "tornado_spearman": {
+      "delivery_fee": 0.539,
+      "courier": -0.352,
+      "take_rate": 0.288,
+      "aov": 0.268,
+      "service_fee": 0.226,
+      "promo": -0.221,
+      "payment_support": -0.119
+    },
+    "stress_scenarios": {
+      "courier_plus_20pct": {
+        "median": 0.78,
+        "p5": -1.48,
+        "p95": 3.02,
+        "prob_positive": 0.714,
+        "expected_shortfall_5pct": -2.02
+      },
+      "promo_double": {
+        "median": 0.75,
+        "p5": -1.76,
+        "p95": 3.17,
+        "prob_positive": 0.688,
+        "expected_shortfall_5pct": -2.37
+      },
+      "take_rate_minus_5pp": {
+        "median": 0.56,
+        "p5": -1.51,
+        "p95": 2.62,
+        "prob_positive": 0.669,
+        "expected_shortfall_5pct": -2.02
+      },
+      "combined_downside": {
+        "median": -0.54,
+        "p5": -2.91,
+        "p95": 1.76,
+        "prob_positive": 0.352,
+        "expected_shortfall_5pct": -3.48
+      }
+    },
+    "conclusion": "Assumed hedging correlations (higher AOV with higher courier cost, lower take rate) narrow the modeled tail versus independent draws: P(positive) 92% correlated vs 87% independent. That is an assumption effect, not evidence. Delivery fee, courier cost and take rate dominate tornado sensitivity; stress scenarios show combined downside flips median contribution negative, so guardrails bind fees, courier cost and promo discipline first."
+  },
+  "did_pilot_power_grid": {
+    "label": "MODELED prospective design - ICC and cluster size assumed, alpha .05 power .8",
+    "grid": {
+      "icc0.01_m200": {
+        "effect_0.1sd_clusters_per_arm": 24,
+        "effect_0.2sd_clusters_per_arm": 6,
+        "effect_0.35sd_clusters_per_arm": 2
+      },
+      "icc0.01_m500": {
+        "effect_0.1sd_clusters_per_arm": 19,
+        "effect_0.2sd_clusters_per_arm": 5,
+        "effect_0.35sd_clusters_per_arm": 2
+      },
+      "icc0.01_m1000": {
+        "effect_0.1sd_clusters_per_arm": 18,
+        "effect_0.2sd_clusters_per_arm": 5,
+        "effect_0.35sd_clusters_per_arm": 2
+      },
+      "icc0.02_m200": {
+        "effect_0.1sd_clusters_per_arm": 40,
+        "effect_0.2sd_clusters_per_arm": 10,
+        "effect_0.35sd_clusters_per_arm": 4
+      },
+      "icc0.02_m500": {
+        "effect_0.1sd_clusters_per_arm": 35,
+        "effect_0.2sd_clusters_per_arm": 9,
+        "effect_0.35sd_clusters_per_arm": 3
+      },
+      "icc0.02_m1000": {
+        "effect_0.1sd_clusters_per_arm": 33,
+        "effect_0.2sd_clusters_per_arm": 9,
+        "effect_0.35sd_clusters_per_arm": 3
+      },
+      "icc0.05_m200": {
+        "effect_0.1sd_clusters_per_arm": 86,
+        "effect_0.2sd_clusters_per_arm": 22,
+        "effect_0.35sd_clusters_per_arm": 8
+      },
+      "icc0.05_m500": {
+        "effect_0.1sd_clusters_per_arm": 82,
+        "effect_0.2sd_clusters_per_arm": 21,
+        "effect_0.35sd_clusters_per_arm": 7
+      },
+      "icc0.05_m1000": {
+        "effect_0.1sd_clusters_per_arm": 80,
+        "effect_0.2sd_clusters_per_arm": 20,
+        "effect_0.35sd_clusters_per_arm": 7
+      }
+    },
+    "design": "Cluster-randomized geohash/district rollout, 4-week pre-period, pre-trend placebo test on contribution/order and repeat, CUPED adjustment on pre-period orders, guardrails: contribution/order floor, repeat-rate floor, vendor churn ceiling, courier earnings floor. Stop rule: two consecutive weeks below guardrail halts tranche release. Minimum clusters per arm floored at 8 for cluster-robust inference even where formula gives fewer."
+  }
+}

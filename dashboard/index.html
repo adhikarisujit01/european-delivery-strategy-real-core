@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>European Delivery Strategy - Real Core</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui;margin:2rem;color:#14213d;max-width:1200px} @media(max-width:640px){body{margin:1rem} h1{font-size:1.4rem}} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.card{border:1px solid #ddd;border-radius:12px;padding:1rem} .lab{font-size:.75rem;font-weight:700;letter-spacing:.08em}
+.obs{color:#0e7c7b} .mod{color:#b45309} img{max-width:100%}</style></head><body>
+<h1>European Delivery Strategy: Real Orders, Modeled Economics</h1>
+<p>Real takeout orders (Meituan TRD, CC BY 4.0) + real marketplace money fields (Olist, CC BY-NC-SA) +
+Delivery Hero Stockholm pipeline (MIT, Drive access currently restricted). European profitability is modeled, never observed.</p>
+<div class="grid">
+<div class="card"><div class="lab obs">OBSERVED TRD</div><h2>1,068,495</h2>takeout orders, 200,000 users, 3,252 active vendors, 11 districts, 2021-03-01 to 2021-03-21</div>
+<div class="card"><div class="lab obs">OBSERVED CAVEAT</div><h2>Repeat-user sample</h2>Minimum 2 orders/user by construction. Retention is conditional, not population retention.</div>
+<div class="card"><div class="lab obs">OBSERVED OLIST</div><h2>99,441</h2>marketplace orders, freight/GMV 16.6%, repeat customer rate 3.1%</div>
+<div class="card"><div class="lab mod">MODELED EU</div><h2>EUR 1.85</h2>median contribution/order, P(positive) 87%, p5 EUR -0.79. Assumptions, not observed.</div>
+<div class="card"><div class="lab obs">OBSERVED EUROSTAT CALIBRATION</div><h2>NL density 529.5/km2</h2>Transport labour cost NL EUR 41/h, DE 35.8, SE 38.3, PL 17.9. Employee-cost courier economics challenge modeled break-even EUR 7.23. See TRANSFERABILITY.md.</div>
+<div class="card"><div class="lab mod">MODELED STRESS</div><h2>Combined downside EUR -0.54</h2>Median contribution flips negative under courier +20%, promo +50%, take rate -3pp. Correlated MC P(positive) 92% is an assumption effect.</div>
+<div class="card"><div class="lab obs">DERIVED RANK STABILITY</div><h2>District 0 rank 1, P=1.00</h2>User-cluster bootstrap B=200. District 6 rank 2, district 9 top-3 P=0.97.</div>
+</div><img src="charts.png" alt="Observed charts">
+<p>Every chart labeled observed / derived / modeled. See DATA_PROVENANCE.md and EXECUTIVE_MEMO.md.</p></body></html>

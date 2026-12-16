@@ -1,0 +1,118 @@
+{
+  "label": "OBSERVED Eurostat country statistics; derived courier rows are arithmetic at stated deliveries/hour, not observed courier pay",
+  "source": "Eurostat dissemination API, free reuse with attribution",
+  "access_date": "2026-12-15",
+  "queries": [
+    {
+      "field": "monthly_minimum_wage_eur",
+      "dataset": "earn_mw_cur",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_mw_cur?format=JSON&lang=EN&currency=EUR&time=2026-S1&geo=NL&geo=DE&geo=SE&geo=IT&geo=ES&geo=PL",
+      "note": "Monthly minimum wage, EUR gross. SE/IT have no statutory national minimum wage: missing is honest.",
+      "label": "Monthly minimum wages \u2013 half-yearly data"
+    },
+    {
+      "field": "hourly_labour_cost_transport_eur",
+      "dataset": "lc_lci_lev",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_lev?format=JSON&lang=EN&unit=EUR&lcstruct=D1_D4_MD5&nace_r2=H&time=2025&geo=NL&geo=DE&geo=SE&geo=IT&geo=ES&geo=PL",
+      "note": "Hourly labour cost, NACE H transportation/storage, EUR. Bounds courier-cost assumptions.",
+      "label": "Labour cost levels by NACE Rev. 2 activity"
+    },
+    {
+      "field": "hourly_labour_cost_hospitality_eur",
+      "dataset": "lc_lci_lev",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_lev?format=JSON&lang=EN&unit=EUR&lcstruct=D1_D4_MD5&nace_r2=I&time=2025&geo=NL&geo=DE&geo=SE&geo=IT&geo=ES&geo=PL",
+      "note": "Hourly labour cost, NACE I accommodation/food service, EUR.",
+      "label": "Labour cost levels by NACE Rev. 2 activity"
+    },
+    {
+      "field": "population_density_per_km2",
+      "dataset": "demo_r_d3dens",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_r_d3dens?format=JSON&lang=EN&time=2024&geo=NL&geo=DE&geo=SE&geo=IT&geo=ES&geo=PL",
+      "note": "Population density, inhabitants per km2, national level. Demand-density proxy.",
+      "label": "Population density by NUTS 3 region"
+    },
+    {
+      "field": "food_delivery_penetration_pct_individuals_2024",
+      "dataset": "isoc_ec_ibgs",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ec_ibgs?format=JSON&lang=EN&freq=A&ind_type=IND_TOTAL&indic_is=I_BFDR&unit=PC_IND&time=2024&geo=NL&geo=DE&geo=SE&geo=IT&geo=ES&geo=PL",
+      "note": "Share of individuals who bought restaurant/fast-food/catering delivery online, previous 3 months, %. Demand maturity prior.",
+      "label": "Internet purchases - goods or services (2020 onwards)"
+    },
+    {
+      "field": "gdp_per_capita_eur",
+      "dataset": "nama_10_pc",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_pc?format=JSON&lang=EN&unit=CLV10_EUR_HAB&na_item=B1GQ&time=2024&geo=NL&geo=DE&geo=SE&geo=IT&geo=ES&geo=PL",
+      "note": "GDP per capita, chain-linked volumes EUR. Purchasing-power proxy for AOV bounds.",
+      "label": "Gross domestic product (GDP) and main components per capita - annual data"
+    }
+  ],
+  "rows": [
+    {
+      "geo": "NL",
+      "monthly_minimum_wage_eur": 2295,
+      "hourly_labour_cost_transport_eur": 41,
+      "hourly_labour_cost_hospitality_eur": 24.5,
+      "population_density_per_km2": 529.5,
+      "food_delivery_penetration_pct_individuals_2024": 45.97,
+      "gdp_per_capita_eur": 44340,
+      "implied_courier_labour_eur_at_2_deliveries_per_hour": 20.5,
+      "implied_courier_labour_eur_at_3_deliveries_per_hour": 13.67
+    },
+    {
+      "geo": "DE",
+      "monthly_minimum_wage_eur": 2343,
+      "hourly_labour_cost_transport_eur": 35.8,
+      "hourly_labour_cost_hospitality_eur": 27.4,
+      "population_density_per_km2": 236.4,
+      "food_delivery_penetration_pct_individuals_2024": 23.79,
+      "gdp_per_capita_eur": 37000,
+      "implied_courier_labour_eur_at_2_deliveries_per_hour": 17.9,
+      "implied_courier_labour_eur_at_3_deliveries_per_hour": 11.93
+    },
+    {
+      "geo": "SE",
+      "monthly_minimum_wage_eur": null,
+      "hourly_labour_cost_transport_eur": 38.3,
+      "hourly_labour_cost_hospitality_eur": 29.3,
+      "population_density_per_km2": 26.0,
+      "food_delivery_penetration_pct_individuals_2024": 21.8,
+      "gdp_per_capita_eur": 44910,
+      "implied_courier_labour_eur_at_2_deliveries_per_hour": 19.15,
+      "implied_courier_labour_eur_at_3_deliveries_per_hour": 12.77
+    },
+    {
+      "geo": "IT",
+      "monthly_minimum_wage_eur": null,
+      "hourly_labour_cost_transport_eur": 28.3,
+      "hourly_labour_cost_hospitality_eur": 20.8,
+      "population_density_per_km2": 198.0,
+      "food_delivery_penetration_pct_individuals_2024": 7.45,
+      "gdp_per_capita_eur": 29770,
+      "implied_courier_labour_eur_at_2_deliveries_per_hour": 14.15,
+      "implied_courier_labour_eur_at_3_deliveries_per_hour": 9.43
+    },
+    {
+      "geo": "ES",
+      "monthly_minimum_wage_eur": 1425,
+      "hourly_labour_cost_transport_eur": 26.3,
+      "hourly_labour_cost_hospitality_eur": 17.6,
+      "population_density_per_km2": 97.2,
+      "food_delivery_penetration_pct_individuals_2024": 24.91,
+      "gdp_per_capita_eur": 26260,
+      "implied_courier_labour_eur_at_2_deliveries_per_hour": 13.15,
+      "implied_courier_labour_eur_at_3_deliveries_per_hour": 8.77
+    },
+    {
+      "geo": "PL",
+      "monthly_minimum_wage_eur": 1139,
+      "hourly_labour_cost_transport_eur": 17.9,
+      "hourly_labour_cost_hospitality_eur": 12.7,
+      "population_density_per_km2": 119.0,
+      "food_delivery_penetration_pct_individuals_2024": 10.62,
+      "gdp_per_capita_eur": 15420,
+      "implied_courier_labour_eur_at_2_deliveries_per_hour": 8.95,
+      "implied_courier_labour_eur_at_3_deliveries_per_hour": 5.97
+    }
+  ],
+  "calibration_use": "CHALLENGES modeled assumptions: full employee transport labour cost (EUR 18-41/hour) implies EUR 6-20 labour cost per delivery at 2-3 deliveries/hour, far above the modeled gig courier cost triangular EUR 3.5/5.0/7.5 and above break-even EUR 7.23 in NL/DE/SE. The modeled contribution therefore only holds under contractor per-delivery pay below full employee labour cost, or much higher deliveries/hour from batching/density. Employment-model regulation is a first-order risk. AOV bounds scale with GDP per capita; density orders sequencing. Country macro does not identify city-level marketplace demand."
+}
